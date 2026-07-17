@@ -2,6 +2,7 @@ FROM nginx:1.27-alpine
 
 RUN rm -f /etc/nginx/conf.d/default.conf
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY security-headers.conf /etc/nginx/security-headers.conf
 
 COPY index.html politica-de-privacidade.html termos-de-uso.html /usr/share/nginx/html/
 COPY styles.css script.js robots.txt sitemap.xml favicon.svg /usr/share/nginx/html/

@@ -26,6 +26,7 @@ Este site **não garante** aprovação em processos de verificação empresarial
 ├── vercel.json
 ├── Dockerfile
 ├── nginx.conf
+├── security-headers.conf
 ├── docker-stack.yml
 ├── .dockerignore
 ├── .gitignore

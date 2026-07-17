@@ -20,6 +20,7 @@ required_files=(
   vercel.json
   Dockerfile
   nginx.conf
+  security-headers.conf
   docker-stack.yml
   assets/logo.svg
   assets/dr-alexandre-hero.webp
