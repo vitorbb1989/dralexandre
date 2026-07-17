@@ -21,12 +21,14 @@ services:
         order: stop-first
       labels:
         - "traefik.enable=true"
-        - "traefik.docker.network=minha_rede"
+        - "traefik.swarm.network=minha_rede"
         - "traefik.http.routers.dralexandre.rule=Host(`medicinapreventiva.alexandreejaquellyne.com.br`)"
         - "traefik.http.routers.dralexandre.entrypoints=websecure"
+        - "traefik.http.routers.dralexandre.service=dralexandre"
         - "traefik.http.routers.dralexandre.tls=true"
         - "traefik.http.routers.dralexandre.tls.certresolver=letsencryptresolver"
         - "traefik.http.services.dralexandre.loadbalancer.server.port=80"
+        - "traefik.http.services.dralexandre.loadbalancer.passHostHeader=true"
 
 networks:
   minha_rede:

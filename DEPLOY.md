@@ -9,7 +9,7 @@ Domínio de produção: `https://medicinapreventiva.alexandreejaquellyne.com.br`
 - Rede externa `minha_rede` já criada e utilizada pelo Traefik.
 - Portainer, se usado, apenas para visualização — não é necessário para este deploy.
 
-Antes do primeiro deploy, confirme os nomes reais da infraestrutura (podem divergir dos assumidos abaixo):
+Antes do primeiro deploy, confirme os nomes reais da infraestrutura:
 
 ```bash
 docker info
@@ -21,15 +21,16 @@ docker network inspect minha_rede
 docker service inspect <serviço-do-traefik> --pretty
 ```
 
-Os labels em `docker-stack.yml` assumem:
+Confirmado em produção (`docker service inspect traefik_traefik --pretty` e comparação com `nr1-almerio_site`, outro site estático na mesma infraestrutura):
 
-| Item | Valor assumido |
+| Item | Valor confirmado |
 |---|---|
 | Rede Traefik | `minha_rede` |
-| EntryPoint HTTPS | `websecure` |
+| EntryPoint HTTPS | `websecure` (porta 443; `web`/porta 80 redireciona para `websecure`) |
 | Certresolver | `letsencryptresolver` |
+| Label de rede | `traefik.swarm.network` (provider é `--providers.swarm=true`, não `traefik.docker.network`) |
 
-Se os nomes reais forem diferentes, ajuste `docker-stack.yml` antes de implantar. Não altere a configuração global do Traefik para se adequar a este projeto.
+Os labels em `docker-stack.yml` já refletem esses valores. Não altere a configuração global do Traefik para se adequar a este projeto.
 
 ## Diretório no servidor
 
