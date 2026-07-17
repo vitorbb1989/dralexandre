@@ -107,6 +107,15 @@ if command -v python3 >/dev/null 2>&1; then
   python3 -c "import xml.etree.ElementTree as ET; ET.parse('sitemap.xml')" && ok "sitemap.xml válido" || err "sitemap.xml inválido"
 fi
 
+# 9b. SVGs são XML bem formado (ex.: & sem escapar quebra a renderização como imagem)
+if command -v python3 >/dev/null 2>&1; then
+  for svg in favicon.svg assets/logo.svg; do
+    python3 -c "import xml.etree.ElementTree as ET; ET.parse('$svg')" \
+      && ok "$svg é XML válido" \
+      || err "$svg não é XML válido (ex.: '&' sem ser '&amp;' quebra a imagem no navegador)"
+  done
+fi
+
 # 10. robots.txt aponta para o sitemap correto
 if grep -q "^Sitemap: https://medicinapreventiva.alexandreejaquellyne.com.br/sitemap.xml$" robots.txt; then
   ok "robots.txt aponta para o sitemap correto"
