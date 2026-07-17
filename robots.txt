@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dralexandresaboia.com.br/sitemap.xml
+Sitemap: https://medicinapreventiva.alexandreejaquellyne.com.br/sitemap.xml

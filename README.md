@@ -7,7 +7,7 @@ Este site **não garante** aprovação em processos de verificação empresarial
 ## Dados do projeto
 
 - **Nome:** ALEXANDRE & JAQUELLYNE MEDICINA PREVENTIVA
-- **Domínio:** dralexandresaboia.com.br
+- **Domínio de produção:** medicinapreventiva.alexandreejaquellyne.com.br
 - **Tecnologia:** HTML, CSS e JavaScript estáticos — sem framework, sem processo de build.
 
 ## Estrutura de arquivos
@@ -24,6 +24,16 @@ Este site **não garante** aprovação em processos de verificação empresarial
 ├── favicon.svg
 ├── README.md
 ├── vercel.json
+├── Dockerfile
+├── nginx.conf
+├── docker-stack.yml
+├── .dockerignore
+├── .gitignore
+├── DEPLOY.md
+├── scripts/
+│   ├── deploy.sh
+│   ├── validate.sh
+│   └── rollback.sh
 └── assets/
     ├── logo.svg
     ├── dr-alexandre-hero.webp
@@ -71,59 +81,32 @@ python -m http.server 8080
 
 Acesse em: `http://localhost:8080`
 
-## Deploy com Vercel CLI
+## Deploy em produção
+
+O deploy de produção é feito via Docker Swarm + Traefik, não via Vercel/Netlify. O `vercel.json` é mantido no repositório apenas como referência de cabeçalhos de segurança/CSP; o runtime real dos cabeçalhos em produção é o `nginx.conf` servido pelo container.
+
+Consulte **[DEPLOY.md](DEPLOY.md)** para o passo a passo completo: build da imagem, `docker stack deploy`, validação e rollback.
+
+Resumo:
 
 ```bash
-npm install -g vercel
-vercel login
-vercel
-vercel --prod
+bash scripts/validate.sh
+docker build -t "dralexandre-site:$(git rev-parse --short HEAD)" .
+IMAGE_TAG="$(git rev-parse --short HEAD)" docker stack deploy --resolve-image never -c docker-stack.yml dralexandre
 ```
-
-Ao rodar `vercel` pela primeira vez, escolha o nome do projeto:
-
-```
-dr-alexandre-saboia
-```
-
-## Configuração do domínio na Vercel
-
-1. No painel do projeto na Vercel, acesse **Settings → Domains**.
-2. Adicione `dralexandresaboia.com.br` e defina-o como domínio principal.
-3. Adicione também `www.dralexandresaboia.com.br` e configure-o para redirecionar para `dralexandresaboia.com.br`.
-4. Os registros DNS exatos (A, CNAME ou ALIAS) devem ser copiados diretamente do painel da Vercel no momento da configuração — eles variam conforme o provedor de DNS e não devem ser presumidos previamente.
-5. Aguarde a propagação e a emissão automática do certificado HTTPS pela Vercel.
-
-## Deploy com Netlify
-
-1. Acesse [app.netlify.com](https://app.netlify.com) e faça login.
-2. Na tela de "Sites", arraste a pasta do projeto para a área de deploy manual (drag-and-drop) ou conecte um repositório Git.
-3. Após o deploy, acesse **Site settings → Domain management → Add custom domain** e adicione `dralexandresaboia.com.br`.
-4. Copie os registros DNS indicados pelo próprio painel da Netlify no momento da configuração.
 
 ## E-mails institucionais
 
-É necessário criar caixas de e-mail ou redirecionamentos para:
+Caixas de e-mail ou redirecionamentos institucionais:
 
-- `contato@dralexandresaboia.com.br`
-- `privacidade@dralexandresaboia.com.br`
+- `contato@alexandreejaquellyne.com.br`
+- `privacidade@alexandreejaquellyne.com.br`
 
-Os registros **MX, SPF, DKIM e DMARC** devem ser configurados conforme as instruções específicas do provedor de e-mail escolhido (Google Workspace, Zoho Mail, etc.) — cada provedor fornece seus próprios valores exatos, que não devem ser presumidos previamente.
+E-mail cadastral da empresa (mantido como está, não é um e-mail institucional do site): `alexsaboia@gmail.com`.
 
-## Verificação do domínio no Meta Business
+Os registros **MX, SPF, DKIM e DMARC** devem ser configurados conforme as instruções específicas do provedor de e-mail escolhido (Google Workspace, Zoho Mail, etc.) — cada provedor fornece seus próprios valores exatos, que não devem ser presumidos previamente. O funcionamento efetivo dessas caixas não é testado por este projeto.
 
-1. Acesse **Configurações da Empresa** no Meta Business Manager.
-2. Abra a área de **Domínios**.
-3. Adicione `dralexandresaboia.com.br`.
-4. Selecione o método de verificação por **registro DNS (TXT)**.
-5. Copie o registro TXT exato fornecido pelo Meta no momento da verificação (o valor é único por conta e não deve ser presumido).
-6. Crie o registro TXT no painel de DNS do domínio.
-7. Aguarde a propagação do DNS (pode levar de minutos a algumas horas, variando por provedor).
-8. Retorne ao painel do Meta Business e solicite a verificação.
-
-O tempo de análise e o resultado da verificação são definidos exclusivamente pelo Meta e não podem ser previstos ou garantidos por este projeto.
-
-## Testes antes de solicitar a verificação
+## Checklist pós-deploy
 
 - [x] Fotografias de jaleco e blazer adicionadas; imagem Open Graph gerada.
 - [x] Menu móvel aplicado à home e às páginas legais; validar novamente após o deploy em produção.
@@ -141,5 +124,3 @@ O tempo de análise e o resultado da verificação são definidos exclusivamente
 - [ ] Conferir o endereço cadastral exibido no site.
 - [ ] Conferir os telefones exibidos no site.
 - [ ] Conferir os e-mails exibidos no site.
-- [ ] Conferir o domínio configurado no Meta Business.
-- [ ] Conferir se os mesmos dados aparecem nos documentos enviados ao Meta.

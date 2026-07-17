@@ -1,0 +1,11 @@
+.git
+.gitignore
+.dockerignore
+README.md
+DEPLOY.md
+scripts/
+docker-stack.yml
+*.zip
+*.log
+.DS_Store
+Thumbs.db

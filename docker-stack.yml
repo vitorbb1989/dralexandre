@@ -1,0 +1,33 @@
+version: "3.8"
+
+services:
+  web:
+    image: dralexandre-site:${IMAGE_TAG}
+    networks:
+      - minha_rede
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:80/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    deploy:
+      replicas: 1
+      update_config:
+        order: start-first
+        failure_action: rollback
+        delay: 5s
+      rollback_config:
+        order: stop-first
+      labels:
+        - "traefik.enable=true"
+        - "traefik.docker.network=minha_rede"
+        - "traefik.http.routers.dralexandre.rule=Host(`medicinapreventiva.alexandreejaquellyne.com.br`)"
+        - "traefik.http.routers.dralexandre.entrypoints=websecure"
+        - "traefik.http.routers.dralexandre.tls=true"
+        - "traefik.http.routers.dralexandre.tls.certresolver=letsencryptresolver"
+        - "traefik.http.services.dralexandre.loadbalancer.server.port=80"
+
+networks:
+  minha_rede:
+    external: true

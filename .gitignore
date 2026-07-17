@@ -1,0 +1,11 @@
+*.zip
+*.log
+.env
+.env.*
+*.pem
+*.key
+backups/
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
