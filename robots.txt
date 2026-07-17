@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dralexandresaboia.com.br/sitemap.xml
